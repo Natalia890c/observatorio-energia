@@ -1,5 +1,7 @@
 # Observatorio Energía y Clima – Equipo
 
+![pipeline](https://github.com/Natalia890c/observatorio-energia/actions/workflows/pipeline.yml/badge.svg)
+
 **Natalia Castro Ospino**
 **Oscar Márquez Arrieta**
 

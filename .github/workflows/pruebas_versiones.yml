@@ -1,0 +1,44 @@
+# Workflow opcional: ejecuta las pruebas con 3 versiones de Python al mismo tiempo.
+# No descarga datos: las pruebas usan datos de ejemplo, por eso tarda 1 o 2 minutos.
+
+
+# El nombre que aparece en la pestana Actions
+name: pruebas-versiones
+
+
+# Cuando arranca: en cada Pull Request hacia main y a mano
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+
+# Los trabajos del workflow
+jobs:
+  # Un trabajo llamado pruebas
+  pruebas:
+    # Corre en un Linux nuevo de GitHub
+    runs-on: ubuntu-latest
+    # strategy: como repetir el trabajo
+    strategy:
+      # Si una version falla, las demas siguen hasta el final (asi se ve cuales fallan)
+      fail-fast: false
+      # matrix: la lista de valores. GitHub crea un trabajo por cada valor y los corre a la vez
+      matrix:
+        # 3 versiones de Python = 3 trabajos al mismo tiempo
+        python-version: ["3.11", "3.12", "3.13"]
+    # Los pasos de cada trabajo
+    steps:
+      # Copia el codigo del repositorio en la maquina
+      - uses: actions/checkout@v4
+      # Instala Python
+      - uses: actions/setup-python@v5
+        with:
+          # ${{ matrix.python-version }} se cambia por 3.11, 3.12 o 3.13 en cada trabajo
+          python-version: ${{ matrix.python-version }}
+          # Guarda las librerias para la proxima vez
+          cache: pip
+      # Instala las librerias del proyecto
+      - run: pip install -r requirements.txt
+      # Ejecuta las pruebas de tests/
+      - run: python -m pytest -v

@@ -18,6 +18,14 @@ on:
     # ...que va hacia la rama main
     branches: [main]
 
+    # concurrency: cuantas ejecuciones del workflow pueden correr a la vez
+concurrency:
+  # El grupo: el nombre del workflow y la rama. Las ejecuciones del mismo grupo no se cruzan
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Si llega una nueva del mismo grupo, se cancela la que estaba corriendo
+  cancel-in-progress: true
+
+
 # jobs: los trabajos del workflow
 jobs:
   # El unico trabajo se llama pipeline: bronce, plata, oro, pruebas y exportar
@@ -83,4 +91,32 @@ jobs:
           path: data/gold/
           # Cuantos dias guarda GitHub el artefacto antes de borrarlo
           retention-days: 7
+
+      # Escribe la tabla de filas de la capa oro en la pagina de la ejecucion
+      - name: Resumen de la capa oro
+        # Ejecuta el script del resumen
+        run: python -m src.resumen_actions
+
+              # Crea la pagina de documentacion del modelo en un solo archivo
+      - name: Documentacion de dbt
+        # El mismo comando del computador
+        run: dbt docs generate --static --project-dir dbt --profiles-dir dbt
+
+
+      # Publica la pagina como un segundo artefacto
+      - name: Publicar la documentacion de dbt
+        # La misma action que publica la capa oro
+        uses: actions/upload-artifact@v4
+        with:
+          # El nombre del .zip que se descarga
+          name: documentacion-dbt
+          # El archivo que se guarda
+          path: dbt/target/static_index.html
+          # Dias que GitHub lo guarda
+          retention-days: 7
+
+
+
+
+
 

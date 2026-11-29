@@ -62,7 +62,7 @@ def test_extraer_metrica_skips_existing_output(tmp_path, monkeypatch):
 
     monkeypatch.setattr("src.extract.xm.http_json", no_debe_hacer_peticion)
 
-    extraer_metrica("MetricId", "Sistema", "daily", nombre, forzar=False)
+    extraer_metrica("MetricId", "Sistema", "daily", nombre, config.FECHA_INICIO, forzar=False)
 
 
 def test_epm_omite_extraccion_si_archivo_existe(monkeypatch):

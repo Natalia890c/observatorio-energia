@@ -28,23 +28,34 @@ DIR_DOCS = RAIZ / "docs"                    # documentacion: perfilamiento, repo
 
 # --- Fuente 1: API de XM (mercado electrico) -------------------------------
 XM_URL = "https://servapibi.xm.com.co/{periodo}"   # periodo: hourly | daily | lists
-XM_MAX_DIAS = 30                                    # la API no acepta rangos mas largos
+XM_MAX_DIAS = 30 # La API no acepta rangos mayores a 30 días.
+ 
+# Historia de embalses para comparar los eventos de El Niño.
+FECHA_HISTORIA = date(2015, 1, 1)
+
+# Precios y aportes desde el año de las ventas de EnerAndes.
+FECHA_PRECIO = date(2023, 1, 1) # la API no acepta rangos mas largos
+
 XM_METRICAS = [
-    # Lista de tuplas. Cada tupla es una metrica a descargar:
-    # (MetricId, Entity, periodo, nombre del archivo en bronce)
-    ("PrecBolsNaci", "Sistema", "hourly", "xm_precio_bolsa"),   # precio de bolsa por hora
-    ("DemaReal", "Sistema", "hourly", "xm_demanda"),            # demanda real por hora
-    ("PorcVoluUtilDiar", "Sistema", "daily", "xm_embalses"),    # % de embalses por dia
-    ("Gene", "Recurso", "hourly", "xm_generacion"),
-    ("AporEner", "Sistema", "daily", "xm_aportes_energia"),      # Aportes de energía por sistema
+    # Métricas por hora: rango de la clase.
+    ("PrecBolsNaci", "Sistema", "hourly", "xm_precio_bolsa", FECHA_INICIO),
+    ("DemaReal", "Sistema", "hourly", "xm_demanda", FECHA_INICIO),
+    ("Gene", "Recurso", "hourly", "xm_generacion", FECHA_INICIO),
+
+    # Métricas diarias: historia de embalses desde 2015.
+    ("PorcVoluUtilDiar", "Sistema", "daily", "xm_embalses", FECHA_HISTORIA),
+
+    # Precios y aportes desde 2023.
+    ("PPPrecBolsNaci", "Sistema", "daily", "xm_precio_bolsa_diario", FECHA_PRECIO),
+    ("PrecPromCont", "Sistema", "daily", "xm_precio_contrato", FECHA_PRECIO),
+    ("AporEner", "Sistema", "daily", "xm_aportes", FECHA_PRECIO),
+    ("AporEnerMediHist", "Sistema", "daily", "xm_aportes_media", FECHA_PRECIO),
 ]
 
-XM_CATALOGO_RECURSOS = {
-    "metrica": "ListadoRecursos",
-    "entidad": "Sistema",
-    "periodo": "lists",
-    "nombre": "xm_listado_recursos",
-}
+XM_LISTAS = [
+    ("ListadoRecursos", "Sistema", "xm_recursos"),
+]
+
 
 # --- Fuente 2: IDEAM en datos.gov.co (API Socrata / SoQL) ------------------
 IDEAM_URL = "https://www.datos.gov.co/resource/s54a-sgyg.json"   # precipitacion

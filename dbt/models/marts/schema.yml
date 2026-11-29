@@ -105,6 +105,14 @@ models:
       - name: demanda_mwh
         data_tests: [not_null]
 
+  - name: fact_mercado_mensual
+    description: "Precios, hidrología e índice ENSO agregados por mes."
+    columns:
+      - name: mes_id
+        data_tests: [unique, not_null]
+      - name: mes
+        data_tests: [unique, not_null]
+
   - name: fact_generacion_recurso
     description: "Generación eléctrica por recurso, fecha y hora."
     data_tests:

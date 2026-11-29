@@ -28,8 +28,6 @@ ARCHIVOS_BRONCE = [
     "xm_demanda",
     "xm_generacion",
     "xm_embalses",
-    "xm_aportes_energia",
-    "xm_listado_recursos",
     "ideam_precipitacion_diaria",
     "ideam_temperatura_diaria",
     "noaa_oni",
@@ -170,26 +168,19 @@ def transformar(ejecutar_dbt: bool = True) -> dict[str, int]:
             "enerandes_cuarentena",
         )
 
-        for nombre in ("xm_precio_bolsa", "xm_demanda", "xm_generacion"):
-            resultado = _a_plata_horaria(_leer_bronce(nombre))
-            conteos[nombre] = _guardar_temporal(
-                resultado, carpeta_temporal, nombre
-            )
-            
-        for nombre in (
-            "xm_embalses",
-            "xm_aportes_energia",
-            "xm_precio_bolsa_diario",
-            "xm_precio_contrato",
-            "xm_aportes",
-            "xm_aportes_media",
+        for nombre_bronce, nombre_silver in (
+            ("xm_embalses", "xm_embalses"),
+            ("xm_precio_bolsa_diario", "xm_precio_bolsa_diario"),
+            ("xm_precio_contrato", "xm_precio_contrato"),
+            ("xm_aportes", "xm_aportes_energia"),
+            ("xm_aportes_media", "xm_aportes_media"),
         ):
-            resultado = _a_plata_diaria(_leer_bronce(nombre))
-            conteos[nombre] = _guardar_temporal(
-                resultado, carpeta_temporal, nombre
+            resultado = _a_plata_diaria(_leer_bronce(nombre_bronce))
+            conteos[nombre_silver] = _guardar_temporal(
+                resultado, carpeta_temporal, nombre_silver
             )
 
-        catalogo_bronce = _leer_bronce("xm_listado_recursos")
+        catalogo_bronce = _leer_bronce("xm_recursos")
         catalogo_sin_conflictos, cuarentena_catalogo = (
             _separar_conflictos_catalogo(catalogo_bronce)
         )

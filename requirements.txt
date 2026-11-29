@@ -6,3 +6,4 @@ duckdb>=1.1
 pytest>=8.0
 pandera>=0.30
 dbt-duckdb>=1.9
+streamlit>=1.40

@@ -34,6 +34,11 @@ ARCHIVOS_BRONCE = [
     "ideam_temperatura_diaria",
     "noaa_oni",
     "epm_tarifas_historicas",
+    "xm_precio_bolsa_diario",
+    "xm_precio_contrato",
+    "xm_aportes",
+    "xm_aportes_media",
+    "xm_recursos",
 ]
 
 
@@ -170,8 +175,15 @@ def transformar(ejecutar_dbt: bool = True) -> dict[str, int]:
             conteos[nombre] = _guardar_temporal(
                 resultado, carpeta_temporal, nombre
             )
-
-        for nombre in ("xm_embalses", "xm_aportes_energia"):
+            
+        for nombre in (
+            "xm_embalses",
+            "xm_aportes_energia",
+            "xm_precio_bolsa_diario",
+            "xm_precio_contrato",
+            "xm_aportes",
+            "xm_aportes_media",
+        ):
             resultado = _a_plata_diaria(_leer_bronce(nombre))
             conteos[nombre] = _guardar_temporal(
                 resultado, carpeta_temporal, nombre

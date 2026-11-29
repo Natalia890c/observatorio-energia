@@ -180,6 +180,12 @@ def transformar(ejecutar_dbt: bool = True) -> dict[str, int]:
                 resultado, carpeta_temporal, nombre_silver
             )
 
+        for nombre in ("xm_precio_bolsa", "xm_demanda", "xm_generacion"):
+            resultado = _a_plata_horaria(_leer_bronce(nombre))
+            conteos[nombre] = _guardar_temporal(
+                resultado, carpeta_temporal, nombre
+            )
+
         catalogo_bronce = _leer_bronce("xm_recursos")
         catalogo_sin_conflictos, cuarentena_catalogo = (
             _separar_conflictos_catalogo(catalogo_bronce)

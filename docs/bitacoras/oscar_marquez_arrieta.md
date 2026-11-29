@@ -150,3 +150,27 @@ El trabajo dejó un proceso que lee Bronze, limpia las cinco fuentes, guarda las
 tablas Silver y sus cuarentenas y construye Gold con dbt. Se conservaron para
 revisión los casos que no se pueden corregir con seguridad y se añadieron
 pruebas automáticas para verificar las reglas y relaciones del modelo.
+
+## 8. Avances y cierre del proyecto – 29 de noviembre de 2026
+
+### 8.1. Dashboard y análisis de mercado y clima
+
+Se agregó el dashboard de Power BI y se actualizaron componentes de la capa Oro para consultar y mostrar el análisis de mercado y clima. También se incorporaron pruebas para el dashboard.
+
+**Evidencia:** `24bcacf` — dashboard en Power BI y capa Oro del mercado y el clima. Incluye `dashboard/observatorio.pbix`, los módulos del dashboard, cambios en el modelo mensual de mercado y `tests/test_dashboard.py`.
+
+### 8.2. Exportación, transformación y documentación de calidad
+
+Se ajustó la exportación de las nuevas tablas de mercado y clima a Oro, y se incluyó su limpieza en el proceso de transformación. También se añadió un reporte de calidad para las ventas de EnerAndes de 2023 a 2026.
+
+**Evidencia:** `917c567` — nuevas tablas de mercado y clima, cambios en el transformador y `docs/reporte_calidad_enerandes.md`.
+
+### 8.3. Actualización del README
+
+Se actualizó el README para ampliar y ordenar la información del proyecto y su ejecución.
+
+**Evidencia:** `0d0088c` — actualización del README.
+
+### 8.4. Informe y capturas del equipo
+
+Como parte del cierre conjunto, se preparó [`../informe_final.md`](../informe_final.md), basado en el dashboard y en los datos disponibles de Oro. Se añadieron capturas de las preguntas en `docs/evidencias/` para acompañar los hallazgos. Este material se registra como entregable del equipo y no como contribución exclusiva de un integrante.

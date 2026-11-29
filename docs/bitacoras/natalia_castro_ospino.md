@@ -146,3 +146,24 @@ Se amplió `docs/reporte_calidad.md` con métricas de transformación, duplicado
 
 Los resultados anteriores corresponden a ejecuciones locales y todavía deben verificarse en el pipeline integral.
 
+## 9. Avances individuales y cierre del proyecto – 28 y 29 de noviembre de 2026
+
+### 9.1. Actualización del pipeline y los modelos de análisis
+
+Se ampliaron las extracciones de XM y sus transformaciones en Plata. También se trabajó en los modelos de preparación y agregación mensual de Oro para el análisis energético y de mercado. Al final se corrigió el proceso de transformación para incluir los datos mensuales de mercado.
+
+**Evidencias en Git:**
+- `a153eff`: ampliación de la extracción de XM y transformación Silver.
+- `583cd00`: ampliación de modelos de preparación para el análisis energético.
+- `8936eab`: agregación mensual del modelo de generación en Gold.
+- `b71bbe1`: corrección de la prueba del extractor XM y agregación mensual de mercado.
+- `9d01625`: corrección del pipeline Silver e integración del mercado mensual.
+
+### 9.2. Informe y evidencias para la entrega
+
+Como parte del cierre del equipo, se preparó [`../informe_final.md`](../informe_final.md) con los hallazgos del dashboard y las cifras revisadas en las tablas de Oro. Se guardaron capturas de las preguntas en `docs/evidencias/` y se verificó que el informe las pueda mostrar mediante rutas relativas de Markdown.
+
+### 9.3. Estado de los pendientes anteriores
+
+En las actividades posteriores se completaron transformaciones de las fuentes, modelos de Oro, pruebas de relaciones y el dashboard. Para la entrega final quedan por confirmar en equipo los resultados definitivos de las pruebas, revisar el paquete de entrega y comprobar que el informe y sus capturas estén incluidos en la versión compartida del repositorio.
+
